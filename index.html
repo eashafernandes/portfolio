@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Easha Fernandes | Software Engineer &amp; Generative AI Notebook</title>
+  <meta name="description" content="Field notebook portfolio of Easha Fernandes — Backend & Generative AI Engineer crafting scalable systems and production AI services.">
+  <meta property="og:title" content="Easha Fernandes | Software Engineer & Generative AI">
+  <meta property="og:description" content="Field notebook portfolio of Easha Fernandes — Backend & Generative AI Engineer crafting scalable systems and production AI services.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='3' fill='%23FEF3A8' stroke='%231C1917' stroke-width='2.5' transform='rotate(-3 16 16)'/%3E%3Ccircle cx='16' cy='8' r='2.5' fill='%23DC2626' stroke='%231C1917' stroke-width='1.5'/%3E%3Cpath d='M9 15h14M9 20h10' stroke='%231C1917' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            hand: ['"Caveat"', 'cursive'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            paper: '#F7F4EC',
+            sheet: '#FFFDF7',
+            ink: '#1C1917',
+            pencil: '#57534E',
+            lilac: '#7E57C2',
+            vermilion: '#DC2626',
+            sticky: {
+              yellow: '#FEF3A8',
+              mint: '#D8F3DC',
+              lavender: '#EAE0FF',
+              coral: '#FFE0D6',
+              sage: '#E3F1D8',
+            }
+          },
+          boxShadow: {
+            ink: '4px 4px 0px #1C1917',
+            'ink-sm': '2px 2px 0px #1C1917',
+            'ink-lg': '6px 6px 0px #1C1917',
+            note: '0 8px 18px -6px rgba(28, 25, 23, 0.18), 3px 3px 0px rgba(28, 25, 23, 0.9)',
+            'note-lift': '0 18px 28px -10px rgba(28, 25, 23, 0.25), 6px 6px 0px rgba(28, 25, 23, 0.92)',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --paper-bg: #F7F4EC;
+      --paper-dot: #D6CFC0;
+      --ink: #1C1917;
+      --lilac: #7E57C2;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(var(--paper-dot) 1.15px, transparent 1.15px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Subtle horizontal ruled notebook lines */
+    .notebook-ruled {
+      background-color: #FFFDF7;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(126, 87, 194, 0.13) 31px,
+        rgba(126, 87, 194, 0.13) 32px
+      );
+    }
+
+    /* Light graph-paper fill for technical sections */
+    .notebook-grid {
+      background-color: #F2EEE3;
+      background-image:
+        linear-gradient(to right, rgba(28, 25, 23, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(28, 25, 23, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Sticky note realistic paper curl corner */
+    .sticky-curl {
+      position: relative;
+    }
+    .sticky-curl::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, transparent 48%, rgba(28, 25, 23, 0.14) 50%, rgba(255, 253, 247, 0.55) 54%, rgba(255, 253, 247, 0.25) 100%);
+      pointer-events: none;
+      border-bottom-right-radius: 2px;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+    }
+    .sticky-curl:hover::after {
+      transform: scale(1.18);
+    }
+
+    /* Subtle translucent masking / washi tape */
+    .washi-tape {
+      background: rgba(254, 243, 168, 0.72);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 6px,
+        rgba(28, 25, 23, 0.045) 6px,
+        rgba(28, 25, 23, 0.045) 8px
+      );
+      border-left: 1.5px dashed rgba(28, 25, 23, 0.18);
+      border-right: 1.5px dashed rgba(28, 25, 23, 0.18);
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.08);
+    }
+
+    .washi-tape-lilac {
+      background: rgba(234, 224, 255, 0.85);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 6px,
+        rgba(126, 87, 194, 0.12) 6px,
+        rgba(126, 87, 194, 0.12) 8px
+      );
+      border-left: 1.5px dashed rgba(28, 25, 23, 0.18);
+      border-right: 1.5px dashed rgba(28, 25, 23, 0.18);
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.08);
+    }
+
+    .washi-tape-coral {
+      background: rgba(255, 224, 214, 0.8);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 6px,
+        rgba(220, 38, 38, 0.06) 6px,
+        rgba(220, 38, 38, 0.06) 8px
+      );
+      border-left: 1.5px dashed rgba(28, 25, 23, 0.18);
+      border-right: 1.5px dashed rgba(28, 25, 23, 0.18);
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.08);
+    }
+
+    /* Slight organic hand-sketched card border radius */
+    .sketch-box {
+      border: 2px solid #1C1917;
+      border-radius: 3px 10px 4px 12px / 10px 4px 12px 3px;
+    }
+
+    .sketch-btn {
+      border: 2px solid #1C1917;
+      border-radius: 6px 12px 7px 11px / 10px 6px 11px 7px;
+      box-shadow: 3px 3px 0px #1C1917;
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease;
+    }
+    .sketch-btn:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 4.5px 4.5px 0px #1C1917;
+    }
+    .sketch-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #1C1917;
+    }
+
+    /* Air-mail postcard border */
+    .airmail-border {
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          #DC2626 0px,
+          #DC2626 14px,
+          #FFFDF7 14px,
+          #FFFDF7 24px,
+          #7E57C2 24px,
+          #7E57C2 38px,
+          #FFFDF7 38px,
+          #FFFDF7 48px
+        );
+    }
+
+    /* Gentle marquee tape strip */
+    @keyframes paper-marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-paper-marquee {
+      animation: paper-marquee 32s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-paper-marquee {
+        animation: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Paper-friendly scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFEBE0;
+      border-left: 1px solid #D6CFC0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1C1917;
+      border: 2px solid #EFEBE0;
+      border-radius: 6px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7E57C2;
+    }
+
+    :focus-visible {
+      outline: 2px solid #7E57C2;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="./index.tsx"></script>
+</body>
+</html>

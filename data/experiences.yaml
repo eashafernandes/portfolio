@@ -1,0 +1,56 @@
+- company: SIA
+  location: Mumbai, Maharashtra, India · Hybrid
+  period: Jun 2025 – Present
+  roleHistory:
+    - role: Software Engineer
+      period: Jun 2025 – Present
+  description:
+    - Spearheading technical initiatives at SIA’s newly established AI Development Hub in Mumbai.
+    - Developing and scaling AI-powered services using FastAPI and Langflow for production-grade generative applications.
+    - Implementing high-throughput asynchronous architectures to optimize model inference and system response times.
+  skills:
+    - Python
+    - FastAPI
+    - Langflow
+    - Generative AI
+    - Event-Driven
+
+- company: Servify (Service Lee Technologies)
+  location: Mumbai, Maharashtra, India
+  period: Mar 2025 – Jun 2025
+  roleHistory:
+    - role: Software Engineer – Generative AI
+      period: Mar 2025 – Jun 2025
+  description:
+    - Contributed to developing an AI and FastAPI powered system that converts a structured UI-driven workflow into an intuitive natural language interface using Agentic AI.
+    - Designed and deployed Agentic RAG systems to streamline enterprise customer support operations.
+    - Optimized large language model performance and accuracy through iterative Prompt Engineering and evaluation.
+  skills:
+    - Generative AI
+    - FastAPI
+    - RAG
+    - Streamlit
+    - LangChain
+    - LLMs
+
+- company: Credence Analytics
+  location: Mumbai, Maharashtra, India
+  period: Feb 2022 – Nov 2024
+  roleHistory:
+    - role: Software Developer Intern
+      period: Feb 2022 – Sep 2022
+    - role: Trainee Assistant Consultant - Software
+      period: Oct 2022 – Mar 2024
+    - role: Assistant Consultant - Software
+      period: Apr 2024 – Nov 2024
+  description:
+    - Feature development using Python and Node.js, as well as application support across clients for flagship wealth management platforms 'Cashtrea' and 'iDeal'.
+    - Managed critical P0 production escalations and served as the primary technical lead for core system modules.
+    - Consistently ranked as a top performer (Top 5%) for delivering complex feature updates and maintaining high system reliability.
+  skills:
+    - Python
+    - Node.js
+    - REST APIs
+    - PostgreSQL
+    - Databases
+    - RabbitMQ

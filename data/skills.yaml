@@ -1,0 +1,43 @@
+- title: Artificial Intelligence
+  icon: fa-brain
+  skills:
+    - Generative AI
+    - Langflow
+    - LangChain
+    - RAG
+    - Prompt Engineering
+    - LLMs
+    - Gemini API
+
+- title: Backend & Frameworks
+  icon: fa-server
+  skills:
+    - Python
+    - Node.js
+    - FastAPI
+    - Microservices
+    - RESTful APIs
+    - gRPC
+    - Emitters / Consumers
+
+- title: Data & Infra
+  icon: fa-database
+  skills:
+    - PostgreSQL
+    - Redis
+    - Grafana
+    - Kubernetes
+    - Minikube
+    - Docker
+    - RabbitMQ
+    - NGINX
+
+- title: Testing & Tools
+  icon: fa-vial
+  skills:
+    - PyTest
+    - Mocha/Chai
+    - Postman
+    - JMeter
+    - GitLab CI/CD
+    - Git
