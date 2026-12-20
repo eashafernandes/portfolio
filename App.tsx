@@ -1,23 +1,20 @@
 import React, { useMemo, useState } from 'react';
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
-import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from 'motion/react';
+import { MotionConfig, motion, useScroll, useSpring } from 'motion/react';
 import {
   ArrowUpRight,
   Award,
-  Brain,
   Check,
   Copy,
-  Database,
-  FlaskConical,
   GraduationCap,
   Mail,
-  Server,
 } from 'lucide-react';
 import { CERTIFICATIONS, EDUCATION, EXPERIENCES, PROJECTS, SKILL_CATEGORIES } from './data.ts';
-import { Certification, EducationItem, Project, SkillCategory } from './types.ts';
+import { Certification, EducationItem, Project } from './types.ts';
 import { HeroBoard } from './components/HeroBoard.tsx';
 import { CareerNotebook } from './components/CareerNotebook.tsx';
 import { ProjectModal } from './components/ProjectModal.tsx';
+import { SkillEnvelopes } from './components/SkillEnvelopes.tsx';
 import {
   HandUnderline,
   HighlighterMark,
@@ -39,21 +36,6 @@ const STICKY_COLORS = ['#FEF3A8', '#EAE0FF', '#D8F3DC', '#FFE0D6'];
 const STICKY_ROTATIONS = [-1.4, 1.2, -0.9, 1.5];
 const PIN_COLORS: Array<'red' | 'blue' | 'amber' | 'ink'> = ['red', 'blue', 'amber', 'ink'];
 const TAPE_VARIANTS: Array<'yellow' | 'blue' | 'coral'> = ['yellow', 'blue', 'coral'];
-
-const getSkillIcon = (iconName: string) => {
-  switch (iconName) {
-    case 'fa-brain':
-      return <Brain className="w-5 h-5" />;
-    case 'fa-server':
-      return <Server className="w-5 h-5" />;
-    case 'fa-database':
-      return <Database className="w-5 h-5" />;
-    case 'fa-vial':
-      return <FlaskConical className="w-5 h-5" />;
-    default:
-      return <Brain className="w-5 h-5" />;
-  }
-};
 
 // Slim scroll-drawn ink progress bar along the top edge (no navbar)
 const ScrollProgressLine: React.FC = () => {
@@ -178,52 +160,6 @@ const CertificationStickyNote: React.FC<{ cert: Certification; index: number }> 
   );
 };
 
-const SkillPadCard: React.FC<{ category: SkillCategory; index: number }> = ({
-  category,
-  index,
-}) => {
-  const accentColors = ['#FEF3A8', '#EAE0FF', '#D8F3DC', '#FFE0D6'];
-  return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ y: -4, rotate: index % 2 === 0 ? -0.6 : 0.6 }}
-      className="relative sketch-box bg-sheet shadow-ink p-6 flex flex-col h-full"
-    >
-      <WashiTape
-        variant={TAPE_VARIANTS[index % TAPE_VARIANTS.length]}
-        className="absolute -top-3 left-6 -rotate-2 h-5 w-16"
-      />
-      <div className="flex items-center gap-3 mb-4 pt-1">
-        <span
-          className="w-10 h-10 rounded-md border-2 border-ink flex items-center justify-center text-ink shrink-0 shadow-ink-sm"
-          style={{ backgroundColor: accentColors[index % accentColors.length] }}
-        >
-          {getSkillIcon(category.icon)}
-        </span>
-        <h3 className="font-hand text-3xl font-bold text-ink leading-none">{category.title}</h3>
-      </div>
-
-      <ul className="space-y-1.5 mt-auto pt-3 border-t-2 border-dashed border-ink/15">
-        {category.skills.map((skill) => (
-          <li
-            key={skill}
-            className="text-sm text-ink/90 py-1 border-b border-lilac/10 last:border-b-0 flex items-center gap-2"
-          >
-            <span aria-hidden="true" className="text-lilac font-hand text-lg leading-none">
-              ~
-            </span>
-            <span>{skill}</span>
-          </li>
-        ))}
-      </ul>
-    </motion.div>
-  );
-};
-
 const ProjectSketchCard: React.FC<{
   project: Project;
   index: number;
@@ -299,7 +235,6 @@ const ProjectSketchCard: React.FC<{
 };
 
 const Home: React.FC = () => {
-  const [skillFilter, setSkillFilter] = useState<string>('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -400,11 +335,6 @@ const Home: React.FC = () => {
       internshipMonths: internMonths,
     };
   }, []);
-
-  const visibleSkillCategories =
-    skillFilter === 'All'
-      ? SKILL_CATEGORIES
-      : SKILL_CATEGORIES.filter((cat) => cat.title === skillFilter);
 
   const handleCopyEmail = async () => {
     try {
@@ -510,7 +440,7 @@ const Home: React.FC = () => {
 
           <div className="flex flex-col">
             <h3 className="font-hand text-3xl font-bold text-ink mb-6 flex items-center gap-3">
-              Pinned Certifications
+              Certifications
               <span className="h-[2px] flex-1 border-b-2 border-dashed border-ink/20" />
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 flex-grow">
@@ -522,67 +452,24 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 03. Toolkit / Graph-Paper Skill Pads */}
+      {/* 03. Skills / Interactive Stationery Envelopes */}
       <section
         id="skills"
         className="py-20 px-6 notebook-grid border-y-2 border-ink scroll-mt-20"
       >
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-              <p className="font-mono text-xs text-lilac mb-2">03. Toolkit</p>
-              <h2 className="font-hand text-5xl sm:text-6xl font-bold text-ink inline-flex items-center gap-3">
-                <span>
-                  Technical Arsenal
-                  <HandUnderline color="#DC2626" className="mt-1" />
-                </span>
-                <DoodleLoop className="w-14 h-7 sm:w-20 sm:h-9 -mt-1 sm:-mt-2 shrink-0" />
-              </h2>
-            </div>
-
-            {/* Interactive Folder Tabs Filter — driven dynamically by SKILL_CATEGORIES */}
-            <div
-              className="flex flex-wrap items-center gap-2"
-              role="tablist"
-              aria-label="Filter skill categories"
-            >
-              {['All', ...SKILL_CATEGORIES.map((c) => c.title)].map((tab) => {
-                const active = skillFilter === tab;
-                const label = tab === 'All' ? 'All Notes' : tab;
-                return (
-                  <button
-                    key={tab}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setSkillFilter(tab)}
-                    className={`px-3 py-1.5 text-xs font-semibold border-2 border-ink rounded-t-md rounded-b-[2px] transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                      active
-                        ? 'bg-sticky-sage text-ink shadow-ink-sm -translate-y-0.5'
-                        : 'bg-sheet text-pencil hover:text-ink'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
+        <div className="max-w-[78rem] mx-auto">
+          <div className="mb-8">
+            <p className="font-mono text-xs text-lilac mb-2">03. Skills</p>
+            <h2 className="font-hand text-5xl sm:text-6xl font-bold text-ink inline-flex items-center gap-3">
+              <span>
+                Technical Exposure
+                <HandUnderline color="#DC2626" className="mt-1" />
+              </span>
+              <DoodleLoop className="w-14 h-7 sm:w-20 sm:h-9 -mt-1 sm:-mt-2 shrink-0" />
+            </h2>
           </div>
 
-          <motion.div
-            layout
-            className={`grid gap-7 ${
-              visibleSkillCategories.length === 1
-                ? 'grid-cols-1 max-w-md'
-                : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
-            }`}
-          >
-            <AnimatePresence mode="popLayout">
-              {visibleSkillCategories.map((cat, i) => (
-                <SkillPadCard key={cat.title} category={cat} index={i} />
-              ))}
-            </AnimatePresence>
-          </motion.div>
+          <SkillEnvelopes categories={SKILL_CATEGORIES} />
         </div>
       </section>
 
@@ -595,10 +482,6 @@ const Home: React.FC = () => {
               Professional Journey
               <HandUnderline color="#7E57C2" className="mt-1" />
             </h2>
-            <p className="text-sm sm:text-base text-pencil mt-4 max-w-xl">
-              Every chapter pinned to the timeline. Use the sticky tabs on Credence Analytics to
-              flip through my progression from Intern to Assistant Consultant.
-            </p>
           </div>
           <DoodleSparkles className="w-10 h-9 sm:w-14 sm:h-12 shrink-0 mt-3 sm:mt-4" color="#D97706" />
         </div>
@@ -633,16 +516,40 @@ const Home: React.FC = () => {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-9">
-          {PROJECTS.map((project, i) => (
-            <ProjectSketchCard
-              key={project.title}
-              project={project}
-              index={i}
-              onSelect={setSelectedProject}
+        {PROJECTS.length === 0 ? (
+          <motion.div
+            initial={{ opacity: 0, y: 16, rotate: -0.6 }}
+            whileInView={{ opacity: 1, y: 0, rotate: -0.6 }}
+            viewport={{ once: true, amount: 0.3 }}
+            className="relative max-w-2xl mx-auto mt-4 sketch-box bg-sheet shadow-ink px-8 py-14 sm:py-16 text-center isolate"
+          >
+            <WashiTape
+              variant="blue"
+              className="absolute -top-3 left-1/2 -translate-x-1/2 -rotate-1 h-6 w-24"
             />
-          ))}
-        </div>
+            <DoodleLightbulb className="w-12 h-14 mx-auto mb-3 rotate-3" />
+            <p className="font-hand text-5xl sm:text-6xl font-bold text-ink leading-none">
+              <HighlighterMark color="#E3F1D8" delay={0.15}>
+                Coming soon!
+              </HighlighterMark>
+            </p>
+            <p className="text-sm sm:text-base text-pencil mt-4 max-w-md mx-auto">
+              Fresh sketchbook pages are in the works. In the meantime, feel free to peek at my
+              GitHub.
+            </p>
+          </motion.div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-9">
+            {PROJECTS.map((project, i) => (
+              <ProjectSketchCard
+                key={project.title}
+                project={project}
+                index={i}
+                onSelect={setSelectedProject}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Contact Air-Mail Postcard */}
@@ -740,7 +647,7 @@ const Home: React.FC = () => {
           <DoodleHeart className="w-6 h-6 inline-block" />
         </p>
         <p className="text-xs text-pencil font-mono">
-          © {new Date().getFullYear()} Easha Fernandes · Backend &amp; GenAI Engineer
+          © {new Date().getFullYear()} Easha Fernandes · Software and GenAI Engineer
         </p>
       </footer>
 

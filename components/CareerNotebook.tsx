@@ -1,10 +1,10 @@
-import React, { useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useMemo } from 'react';
+import { motion } from 'motion/react';
 import { MapPin, Calendar } from 'lucide-react';
 import { Experience } from '../types.ts';
-import { PushPin, SpiralHoles, WashiTape } from './ScribblePrimitives.tsx';
+import { PushPin, ScribbleHighlight, SpiralHoles, WashiTape } from './ScribblePrimitives.tsx';
 
-const TAB_COLORS = ['#FEF3A8', '#EAE0FF', '#D8F3DC', '#FFE0D6'];
+const HIGHLIGHT_COLORS = ['#E3F1D8', '#EAE0FF', '#E3F1D8', '#EAE0FF'];
 
 const calculateTenure = (period: string) => {
   if (!period || typeof period !== 'string') return '';
@@ -42,8 +42,6 @@ const calculateTenure = (period: string) => {
 
 const EntrySpread: React.FC<{ exp: Experience; index: number }> = ({ exp, index }) => {
   const timeline = exp.roleHistory || [];
-  const [activeIndex, setActiveIndex] = useState(Math.max(0, timeline.length - 1));
-  const currentView = timeline[activeIndex];
   const hasMultipleRoles = timeline.length > 1;
 
   const totalTenure = useMemo(() => {
@@ -110,56 +108,77 @@ const EntrySpread: React.FC<{ exp: Experience; index: number }> = ({ exp, index 
               </div>
             </div>
 
-            {/* Interactive Sticky Bookmark Role Tabs (for multi-role progression) */}
+            {/* Role Designation — single scribble highlight OR full vertical timeline note */}
             <div className="mt-5 mb-6">
               {hasMultipleRoles ? (
                 <div>
-                  <p className="text-xs text-pencil mb-2.5">
-                    Click a tab to flip through my progression at {exp.company}:
+                  <p className="font-hand text-xl font-bold text-pencil mb-3 -rotate-[0.6deg] inline-block">
+                    Role timeline
                   </p>
-                  <div className="flex flex-wrap gap-2">
+                  <ol className="relative space-y-4 pl-6">
+                    {/* Connecting dashed spine inside the role timeline note */}
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-[7px] top-2.5 bottom-2.5 w-0 border-l-2 border-dashed border-ink/30"
+                    />
                     {timeline.map((item, i) => {
-                      const active = i === activeIndex;
+                      const isLatest = i === timeline.length - 1;
+                      const highlightColor = isLatest ? '#EAE0FF' : '#E3F1D8';
+                      const roleTenure = calculateTenure(item.period);
                       return (
-                        <button
+                        <motion.li
                           key={item.role}
-                          type="button"
-                          onClick={() => setActiveIndex(i)}
-                          style={{
-                            backgroundColor: active ? TAB_COLORS[i % TAB_COLORS.length] : '#F7F4EC',
+                          initial={{ opacity: 0, x: -8 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true, amount: 0.4 }}
+                          transition={{
+                            duration: 0.3,
+                            delay: i * 0.08,
+                            ease: [0.16, 1, 0.3, 1],
                           }}
-                          className={`relative px-3.5 py-2 text-left text-xs font-semibold border-2 border-ink rounded-t-md rounded-b-[2px] transition-all cursor-pointer whitespace-nowrap shrink-0 ${
-                            active
-                              ? 'shadow-ink-sm -translate-y-0.5 text-ink'
-                              : 'text-pencil hover:text-ink hover:-translate-y-0.5'
-                          }`}
+                          className="relative"
                         >
-                          {item.role}
-                        </button>
+                          <span
+                            aria-hidden="true"
+                            className={`absolute -left-6 top-2 h-4 w-4 rounded-full border-2 border-ink ${
+                              isLatest ? 'bg-lilac' : 'bg-sticky-sage'
+                            }`}
+                          />
+                          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                            <ScribbleHighlight
+                              color={highlightColor}
+                              variant={(i % 3) as 0 | 1 | 2}
+                              delay={0.1 + i * 0.08}
+                              className="font-semibold text-sm sm:text-[15px] text-ink"
+                            >
+                              {item.role}
+                            </ScribbleHighlight>
+                            <span className="font-mono text-xs text-pencil tabular-nums">
+                              {item.period}
+                              {roleTenure ? ` · ${roleTenure}` : ''}
+                            </span>
+                          </div>
+                        </motion.li>
                       );
                     })}
-                  </div>
+                  </ol>
                 </div>
-              ) : null}
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`${exp.company}-${activeIndex}`}
-                  initial={{ opacity: 0, x: -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 8 }}
-                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className="mt-4 inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 bg-sticky-lavender/80 px-3 py-1.5 border border-ink/25 rounded-[2px]"
-                >
-                  <span className="font-semibold text-sm text-ink">
-                    {currentView?.role}
-                  </span>
-                  <span aria-hidden="true" className="text-pencil">·</span>
-                  <span className="font-mono text-xs text-pencil tabular-nums">
-                    {currentView?.period}
-                  </span>
-                </motion.div>
-              </AnimatePresence>
+              ) : (
+                timeline[0] && (
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <ScribbleHighlight
+                      color={HIGHLIGHT_COLORS[(index + 1) % HIGHLIGHT_COLORS.length]}
+                      variant={(index % 3) as 0 | 1 | 2}
+                      className="font-semibold text-sm sm:text-[15px] text-ink"
+                    >
+                      {timeline[0].role}
+                    </ScribbleHighlight>
+                    <span className="font-mono text-xs text-pencil tabular-nums">
+                      {timeline[0].period}
+                    </span>
+                  </div>
+                )
+              )}
             </div>
 
             {/* Contributions list */}

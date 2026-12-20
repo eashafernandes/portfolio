@@ -86,6 +86,39 @@ export const HighlighterMark: React.FC<{
   </span>
 );
 
+const SCRIBBLE_PATHS = [
+  // Variant 0: slightly slanted chisel-tip stroke with rough nib edges
+  'M 4 8 C 36 4, 92 10, 148 5 C 186 2, 214 7, 236 4 L 233 17 L 238 26 L 231 35 C 194 38, 142 32, 96 36 C 54 39, 18 33, 5 36 L 9 25 L 2 16 Z',
+  // Variant 1: wavy hand-swiped highlight with uneven tail
+  'M 2 9 C 44 12, 104 3, 164 8 C 198 11, 222 5, 237 7 L 232 18 L 239 28 L 230 37 C 188 34, 130 40, 74 35 C 38 32, 16 38, 4 34 L 8 22 L 1 15 Z',
+  // Variant 2: quick double-pass scribble edge
+  'M 5 6 C 48 3, 118 9, 178 4 C 206 2, 224 8, 235 6 L 239 14 L 233 23 L 237 33 C 204 37, 152 31, 100 37 C 52 40, 20 34, 3 36 L 6 24 L 1 14 Z',
+];
+
+export const ScribbleHighlight: React.FC<{
+  children: React.ReactNode;
+  color?: string;
+  variant?: 0 | 1 | 2;
+  delay?: number;
+  className?: string;
+}> = ({ children, color = '#EAE0FF', variant = 0, delay = 0.12, className = '' }) => (
+  <span className={`relative inline-block isolate px-2 py-0.5 ${className}`}>
+    <motion.svg
+      aria-hidden="true"
+      viewBox="0 0 240 40"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute -inset-x-1 -inset-y-0.5 w-[calc(100%+8px)] h-[calc(100%+4px)] -z-10 origin-left"
+      initial={{ scaleX: 0, opacity: 0.75 }}
+      whileInView={{ scaleX: 1, opacity: 0.92 }}
+      viewport={{ once: true, amount: 0.4 }}
+      transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <path d={SCRIBBLE_PATHS[variant]} fill={color} />
+    </motion.svg>
+    {children}
+  </span>
+);
+
 export const HandArrow: React.FC<{
   color?: string;
   className?: string;

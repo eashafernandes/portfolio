@@ -1,43 +1,76 @@
-- title: Artificial Intelligence
+- title: Artificial Intelligence & GenAI
   icon: fa-brain
   skills:
-    - Generative AI
-    - Langflow
-    - LangChain
-    - RAG
+    - Generative AI (GenAI)
+    - Agentic AI
+    - Retrieval-Augmented Generation (RAG)
     - Prompt Engineering
-    - LLMs
-    - Gemini API
+    - LangChain
+    - LangFlow
 
-- title: Backend & Frameworks
-  icon: fa-server
+- title: Programming Languages
+  icon: fa-code
   skills:
     - Python
-    - Node.js
-    - FastAPI
-    - Microservices
-    - RESTful APIs
-    - gRPC
-    - Emitters / Consumers
+    - JavaScript
 
-- title: Data & Infra
+- title: Frameworks & Backend Technologies
+  icon: fa-server
+  skills:
+    - FastAPI
+    - Node.js
+    - Express.js
+
+- title: Systems & Architecture
+  icon: fa-network-wired
+  skills:
+    - Microservices Architecture
+    - Distributed Systems
+    - Event-Driven Architecture
+    - Monolithic Architecture
+    - Message-Driven Architecture
+    - Producer-Consumer Pattern
+    - Asynchronous Processing
+
+- title: Messaging & Task Processing
+  icon: fa-arrows-rotate
+  skills:
+    - RabbitMQ
+    - Apache Kafka
+    - Celery
+
+- title: Databases & Data
   icon: fa-database
   skills:
+    - SQL
+    - NoSQL
     - PostgreSQL
-    - Redis
-    - Grafana
+    - Oracle Database
+
+- title: DevOps & Infrastructure
+  icon: fa-cubes
+  skills:
+    - Docker
     - Kubernetes
     - Minikube
-    - Docker
-    - RabbitMQ
-    - NGINX
+    - Terraform
+    - GitLab CI/CD
 
-- title: Testing & Tools
+- title: Cloud Platforms
+  icon: fa-cloud
+  skills:
+    - Google Cloud Platform (GCP)
+    - Amazon Web Services (AWS)
+
+- title: Testing & API Tools
   icon: fa-vial
   skills:
-    - PyTest
-    - Mocha/Chai
+    - Pytest
     - Postman
-    - JMeter
-    - GitLab CI/CD
+    - Apache JMeter
+
+- title: Version Control
+  icon: fa-code-branch
+  skills:
     - Git
+    - GitLab
