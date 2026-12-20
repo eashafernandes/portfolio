@@ -4,8 +4,6 @@ import { MapPin, Calendar } from 'lucide-react';
 import { Experience } from '../types.ts';
 import { PushPin, ScribbleHighlight, SpiralHoles, WashiTape } from './ScribblePrimitives.tsx';
 
-const HIGHLIGHT_COLORS = ['#E3F1D8', '#EAE0FF', '#E3F1D8', '#EAE0FF'];
-
 const calculateTenure = (period: string) => {
   if (!period || typeof period !== 'string') return '';
   const parts = period.split(/\s*[\u2013\u2014-]\s*/);
@@ -41,8 +39,8 @@ const calculateTenure = (period: string) => {
 };
 
 const EntrySpread: React.FC<{ exp: Experience; index: number }> = ({ exp, index }) => {
-  const timeline = exp.roleHistory || [];
-  const hasMultipleRoles = timeline.length > 1;
+  const orderedTimeline = useMemo(() => [...(exp.roleHistory || [])].reverse(), [exp.roleHistory]);
+  const hasMultipleRoles = orderedTimeline.length > 1;
 
   const totalTenure = useMemo(() => {
     return calculateTenure(exp.period);
@@ -108,7 +106,7 @@ const EntrySpread: React.FC<{ exp: Experience; index: number }> = ({ exp, index 
               </div>
             </div>
 
-            {/* Role Designation — single scribble highlight OR full vertical timeline note */}
+            {/* Role Designation — single scribble highlight OR newest-to-oldest timeline note */}
             <div className="mt-5 mb-6">
               {hasMultipleRoles ? (
                 <div>
@@ -121,9 +119,9 @@ const EntrySpread: React.FC<{ exp: Experience; index: number }> = ({ exp, index 
                       aria-hidden="true"
                       className="absolute left-[7px] top-2.5 bottom-2.5 w-0 border-l-2 border-dashed border-ink/30"
                     />
-                    {timeline.map((item, i) => {
-                      const isLatest = i === timeline.length - 1;
-                      const highlightColor = isLatest ? '#EAE0FF' : '#E3F1D8';
+                    {orderedTimeline.map((item, i) => {
+                      const isLatest = i === 0;
+                      const highlightColor = isLatest ? '#D5C0FA' : '#F1EBFE';
                       const roleTenure = calculateTenure(item.period);
                       return (
                         <motion.li
@@ -141,7 +139,7 @@ const EntrySpread: React.FC<{ exp: Experience; index: number }> = ({ exp, index 
                           <span
                             aria-hidden="true"
                             className={`absolute -left-6 top-2 h-4 w-4 rounded-full border-2 border-ink ${
-                              isLatest ? 'bg-lilac' : 'bg-sticky-sage'
+                              isLatest ? 'bg-lilac' : 'bg-sticky-lavender'
                             }`}
                           />
                           <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
@@ -149,7 +147,9 @@ const EntrySpread: React.FC<{ exp: Experience; index: number }> = ({ exp, index 
                               color={highlightColor}
                               variant={(i % 3) as 0 | 1 | 2}
                               delay={0.1 + i * 0.08}
-                              className="font-semibold text-sm sm:text-[15px] text-ink"
+                              className={`text-sm sm:text-[15px] ${
+                                isLatest ? 'font-bold text-ink' : 'font-medium text-ink/85'
+                              }`}
                             >
                               {item.role}
                             </ScribbleHighlight>
@@ -164,17 +164,17 @@ const EntrySpread: React.FC<{ exp: Experience; index: number }> = ({ exp, index 
                   </ol>
                 </div>
               ) : (
-                timeline[0] && (
+                orderedTimeline[0] && (
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <ScribbleHighlight
-                      color={HIGHLIGHT_COLORS[(index + 1) % HIGHLIGHT_COLORS.length]}
+                      color="#D5C0FA"
                       variant={(index % 3) as 0 | 1 | 2}
-                      className="font-semibold text-sm sm:text-[15px] text-ink"
+                      className="font-bold text-sm sm:text-[15px] text-ink"
                     >
-                      {timeline[0].role}
+                      {orderedTimeline[0].role}
                     </ScribbleHighlight>
                     <span className="font-mono text-xs text-pencil tabular-nums">
-                      {timeline[0].period}
+                      {orderedTimeline[0].period}
                     </span>
                   </div>
                 )

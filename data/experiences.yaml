@@ -1,11 +1,11 @@
-- company: SIA
+- company: Sia
   location: Mumbai, Maharashtra, India · Hybrid
   period: Jun 2025 – Present
   roleHistory:
     - role: Software Engineer
       period: Jun 2025 – Present
   description:
-    - Spearheading technical initiatives at SIA’s newly established AI Development Hub in Mumbai.
+    - Spearheading technical initiatives at Sia’s newly established AI Development Hub in Mumbai.
     - Developing and scaling AI-powered services using FastAPI and Langflow for production-grade generative applications.
     - Implementing high-throughput asynchronous architectures to optimize model inference and system response times.
   skills:
