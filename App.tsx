@@ -486,7 +486,7 @@ const Home: React.FC = () => {
       <section id="education" className="py-20 px-6 max-w-6xl mx-auto scroll-mt-20">
         <div className="mb-12 flex items-start justify-between gap-4">
           <div>
-            <p className="font-mono text-xs text-lilac mb-2">02. Study &amp; Badges</p>
+            <p className="font-mono text-xs text-lilac mb-2">02. Learnings</p>
             <h2 className="font-hand text-5xl sm:text-6xl font-bold text-ink inline-block">
               Education &amp; Certifications
               <HandUnderline color="#7E57C2" className="mt-1" />
